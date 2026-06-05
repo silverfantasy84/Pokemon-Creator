@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Pokémon Creator</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:white;text-align:center;padding:20px;}
+button{padding:15px 25px;font-size:18px;border:none;border-radius:12px;background:#22c55e;color:white;margin:10px;}
+canvas{margin-top:20px;border-radius:15px;}
+</style>
+</head>
+
+<body>
+
+<h1>🎲 Pokémon Creator</h1>
+
+<button onclick="generate()">GIRA LA RUOTA</button>
+<button onclick="download()">SCARICA IMMAGINE</button>
+
+<canvas id="card" width="800" height="400"></canvas>
+
+<script>
+
+const types=["Fuoco","Acqua","Erba","Elettro","Spettro","Drago"];
+
+function r(a){return a[Math.floor(Math.random()*a.length)]}
+function chance(p){return Math.random()*100<p}
+
+let data={};
+
+function generate(){
+
+let name="NEO-"+Math.floor(Math.random()*999);
+
+let type1=r(types);
+let type2=chance(50)?r(types):"";
+
+let rarity=chance(10)?"ULTRA":chance(30)?"LEGGENDA":"NORMALE";
+
+data={name,type1,type2,rarity};
+
+draw();
+}
+
+function draw(){
+
+let c=document.getElementById("card");
+let ctx=c.getContext("2d");
+
+ctx.fillStyle="#1e293b";
+ctx.fillRect(0,0,800,400);
+
+ctx.fillStyle="white";
+ctx.font="30px Arial";
+ctx.fillText(data.name,30,60);
+
+ctx.font="20px Arial";
+ctx.fillText("Tipo: "+data.type1+(data.type2?"/"+data.type2:""),30,120);
+
+ctx.fillText("Rarità: "+data.rarity,30,180);
+
+ctx.fillStyle=data.rarity==="ULTRA"?"red":data.rarity==="LEGGENDA"?"gold":"lightgreen";
+ctx.fillRect(30,220,300,20);
+
+}
+
+function download(){
+let link=document.createElement("a");
+link.download="pokemon.png";
+link.href=document.getElementById("card").toDataURL();
+link.click();
+}
+
+generate();
+
+</script>
+
+</body>
+</html>
